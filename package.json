@@ -1,0 +1,16 @@
+{
+  "name": "abacushub",
+  "private": true,
+  "version": "0.2.0",
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "dev": "npm run dev:client",
+    "dev:client": "npm --workspace client run dev",
+    "dev:server": "npm --workspace server run dev",
+    "dev:fullstack": "concurrently -n server,client -c yellow,cyan \"npm:dev:server\" \"npm:dev:client\"",
+    "build": "npm run build --workspace client",
+    "build:fullstack": "npm run build --workspace server && npm run build --workspace client",
+    "test": "npm run test --workspace server"
+  },
+  "devDependencies": { "concurrently": "^9.1.2", "typescript": "^5.7.3" }
+}
