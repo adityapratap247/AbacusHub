@@ -10,7 +10,9 @@
     "dev:fullstack": "concurrently -n server,client -c yellow,cyan \"npm:dev:server\" \"npm:dev:client\"",
     "build": "npm run build --workspace client",
     "build:fullstack": "npm run build --workspace server && npm run build --workspace client",
-    "test": "npm run test --workspace server"
+    "test": "npm run test --workspace server && vitest run client/src/lib/client.test.ts",
+    "test:server": "npm run test --workspace server",
+    "test:client": "vitest run client/src/lib/client.test.ts"
   },
   "devDependencies": { "concurrently": "^9.1.2", "typescript": "^5.7.3" }
 }
